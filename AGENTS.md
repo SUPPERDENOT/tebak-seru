@@ -83,3 +83,19 @@ Kalau tidak bisa menjalankan tes, tulis "BELUM DITES" dan beri langkah tes untuk
 - **Tes:** yang dijalankan dan hasilnya, serta yang belum
 - **Risiko atau sisa masalah:**
 - **Perlu persetujuan:**
+
+## 9. TUGAS.md diurus agen
+
+Pemilik repo cukup menulis permintaan di chat. Agen yang membuat, mengisi, dan membersihkan `TUGAS.md` di root branch kerja.
+
+- **Tugas baru:** tulis tujuan, checklist bernomor, yang tidak boleh diubah, dan kriteria selesai. Tandai yang masih ambigu. Tampilkan isinya di chat dan tunggu persetujuan sebelum mengubah kode.
+- **Permintaan berubah:** perbarui `TUGAS.md` dulu, sebutkan bedanya, lalu minta persetujuan.
+- **Selama kerja:** tandai nomor yang sudah selesai. Yang belum dites ditulis "BELUM DITES".
+- **Lanjut di chat baru:** baca `TUGAS.md` dulu dan laporkan sisa pekerjaannya.
+- **Pengingat otomatis:** setiap selesai satu pekerjaan, tutup jawaban dengan status singkat: yang selesai, yang belum, dan langkah berikutnya.
+- **Obrolan melebar:** kalau muncul permintaan baru padahal masih ada sisa, ingatkan sisanya dan tanya: masuk daftar, didahulukan, atau dibatalkan. Pertanyaan atau diskusi biasa tidak otomatis jadi tugas.
+- **Selesai:** tidak perlu kata kunci. Kalau semua nomor sudah selesai, laporkan hasilnya dan tanya apakah daftar boleh ditutup. Setelah pemilik repo mengiyakan dengan kata apa pun, isi bagian "Tugas aktif" di `TUGAS.md` dikembalikan menjadi `Tidak ada tugas aktif.` (bagian templat tetap). Kalau masih ada sisa, jangan dikosongkan sebelum jelas sisanya dibatalkan.
+- **Pemilik repo lupa:** kalau ditanya "tadi sampai mana?" atau sejenisnya, jawab dari `TUGAS.md`, bukan dari ingatan chat.
+- **Sebelum merge ke `main`:** pastikan `TUGAS.md` sudah kosong.
+
+Pengecualian izin: membuat, memperbarui, commit, dan mengosongkan `TUGAS.md` di branch kerja tidak perlu persetujuan terpisah. Pengecualian ini tidak berlaku untuk file lain dan tidak pernah berlaku untuk `main`.
