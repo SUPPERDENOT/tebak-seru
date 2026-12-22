@@ -6,7 +6,7 @@
 ## Tugas aktif
 
 ### Lengkapi fondasi struktur, dokumentasi, dan pengujian
-- **Status:** menunggu persetujuan
+- **Status:** menunggu tes browser
 - **Branch:** chore/rapikan-struktur-proyek
 - **Tanggal mulai:** 2026-12-23
 
@@ -16,12 +16,12 @@ Melengkapi hasil perapian struktur proyek dengan konvensi aset statis, tes otoma
 #### Checklist
 | No | Pekerjaan | File terkait | Status | Bukti atau tes |
 |----|-----------|--------------|--------|----------------|
-| 1 | Audit referensi gambar, ikon, font, dan aset statis; susun lokasi aset yang memang diperlukan | index.html, js/**, assets/**, manifest.json | BELUM | Daftar referensi dan lokasi |
-| 2 | Perbaiki URL CDN PeerJS yang saat ini salah terbentuk di index.html | index.html | BELUM | Pastikan URL script benar dan ter-load |
-| 3 | Tambahkan tes otomatis ringan memakai kemampuan bawaan Node.js, tanpa library baru | tests/** | BELUM | Jalankan node --test |
-| 4 | Dokumentasikan entry point, urutan pemuatan script, pembagian core/features, data, dan service worker | docs/arsitektur.md | BELUM | Cocokkan dokumentasi dengan file aktual |
-| 5 | Audit dan sesuaikan daftar cache serta versi cache PWA jika perubahan aset/index memang memerlukannya | sw.js | BELUM | Periksa URL cache dan strategi update |
-| 6 | Jalankan pemeriksaan browser desktop dan HP sejauh akses memungkinkan; catat hasil serta batasan | index.html, sw.js, seluruh fitur terkait | BELUM DITES | Console, pemuatan aset, navigasi, refresh; multiplayer bila terdampak |
+| 1 | Audit referensi gambar, ikon, font, dan aset statis; susun lokasi aset yang memang diperlukan | index.html, js/**, assets/**, manifest.json | SELESAI | Tidak ditemukan berkas gambar/ikon statis terpisah; gambar soal disimpan sebagai data URL, ikon memakai emoji/CSS. |
+| 2 | Perbaiki URL CDN PeerJS yang salah terbentuk di index.html | index.html | SELESAI | URL kini absolut ke cdnjs PeerJS 1.5.4. |
+| 3 | Tambahkan tes otomatis ringan memakai kemampuan bawaan Node.js, tanpa library baru | tests/structure.test.js | SELESAI | `node --test tests/*.test.js`: 3 tes lulus. |
+| 4 | Dokumentasikan entry point, urutan pemuatan script, pembagian core/features, data, dan service worker | docs/arsitektur.md | SELESAI | Dokumentasi dibuat berdasarkan struktur dan alur kode yang diaudit. |
+| 5 | Audit dan sesuaikan daftar cache serta versi cache PWA | sw.js | SELESAI | Daftar precache memakai path baru, mencakup manifest, dan versi cache dinaikkan ke ts-2. |
+| 6 | Jalankan pemeriksaan browser desktop dan HP sejauh akses memungkinkan; catat hasil serta batasan | index.html, sw.js, seluruh fitur terkait | BELUM DITES | Belum dijalankan di browser nyata; butuh uji UI, HP, refresh, dan multiplayer dua perangkat. |
 
 #### Jangan diubah
 - Jangan mengubah format data soal, localStorage, atau protokol pesan multiplayer.
@@ -39,13 +39,15 @@ Melengkapi hasil perapian struktur proyek dengan konvensi aset statis, tes otoma
 - Hasil tes browser dicatat; hal yang tidak bisa dijalankan ditandai BELUM DITES.
 
 #### Pertanyaan yang belum jelas
-- Belum ada. Jika audit menemukan aset yang perlu dipindah atau perubahan di luar daftar file, berhenti dan minta persetujuan.
+- Belum ada.
 
 #### Perubahan rencana
-- [2026-12-23] Audit awal menemukan src PeerJS di index.html salah karena prefiks js/features/ ikut menempel pada URL CDN. Perbaikan dimasukkan ke rencana karena menghalangi tes browser.
+- [2026-12-23] Audit awal menemukan src PeerJS di index.html salah karena prefiks js/features/ ikut menempel pada URL CDN. URL diperbaiki.
+- [2026-12-23] Audit aset tidak menemukan gambar/ikon statis terpisah yang perlu dipindah; karena itu tidak dibuat folder kosong assets/images atau assets/icons.
 
 #### Ditunda atau temuan lain (jangan dikerjakan tanpa persetujuan)
-- -
+- Pemeriksaan browser desktop/HP dan multiplayer dua perangkat masih tertunda.
+- Audit menemukan kredensial TURN tertanam di kode klien pada js/core/koneksi.js. Ini perlu penanganan keamanan terpisah: rotasi kredensial dan pemindahan penerbitan kredensial sementara ke sisi server. Tidak diubah dalam tugas ini karena berada di luar ruang lingkup yang disetujui.
 
 #### Langkah berikutnya
-- Menunggu persetujuan pemilik repo atas rencana sebelum mengubah kode.
+- Jalankan pengujian browser desktop dan HP, termasuk refresh dan multiplayer dua perangkat; catat hasilnya.
