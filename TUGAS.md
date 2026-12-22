@@ -5,6 +5,32 @@
 
 ## Tugas aktif
 
+### Perbaiki panel Host yang tidak terbuka
+- **Status:** implementasi disetujui; pengujian browser menunggu
+- **Branch:** chore/rapikan-struktur-proyek
+- **Tanggal mulai:** 2026-12-23
+
+#### Tujuan
+Memastikan tombol "Kuis Saya" dapat membuka panel Host saat data kuis contoh perlu dimuat.
+
+#### Checklist
+| No | Pekerjaan | File terkait | Status | Bukti atau tes |
+|----|-----------|--------------|--------|----------------|
+| 1 | Telusuri alur tombol Kuis Saya sampai pemuatan data kuis | index.html, js/features/pustaka.js, js/core/soal.js | SELESAI | Pustaka.buka() menunggu Soal.semua(); kegagalan fetch mencegah show('s-pustaka'). |
+| 2 | Perbaiki path data contoh agar sesuai lokasi file aktual | js/core/soal.js | MENUNGGU IMPLEMENTASI | File berada di data/soal-contoh.json, sedangkan fetch sebelumnya mengarah ke root. |
+| 3 | Jalankan tes otomatis dan verifikasi panel Host di browser | tests/*.test.js, browser desktop/HP | BELUM DITES | Perlu tes lokal pemilik repo; multiplayer ikut diperiksa sebagai regresi. |
+
+#### Jangan diubah
+- Jangan mengubah format data soal, localStorage, atau protokol multiplayer.
+- Jangan mengubah desain panel, service worker, atau konfigurasi deploy.
+- Jangan mengubah branch main atau riwayat commit.
+- Jangan mengerjakan isu lain di luar panel Host.
+
+#### Selesai kalau
+- Pustaka.buka() berhasil melewati pemuatan data contoh saat localStorage kosong.
+- Panel Kuis Saya tampil saat tombol Kuis Saya ditekan.
+- Tes otomatis lulus dan tes browser dicatat; yang belum bisa dijalankan ditandai BELUM DITES.
+
 ### Lengkapi fondasi struktur, dokumentasi, dan pengujian
 - **Status:** menunggu tes browser
 - **Branch:** chore/rapikan-struktur-proyek
@@ -81,30 +107,3 @@ Membuat riwayat pekerjaan yang bisa ditelusuri melalui CHANGELOG.md dan menjaga 
 
 #### Langkah berikutnya (tugas struktur sebelumnya)
 - Jalankan pengujian browser desktop dan HP, termasuk refresh dan multiplayer dua perangkat; catat hasilnya.
-
-### Pengarsipan changelog tahunan
-- **Status:** SELESAI
-- **Branch:** chore/rapikan-struktur-proyek
-- **Tanggal mulai:** 2026-12-23
-
-#### Tujuan
-Menjadikan CHANGELOG.md indeks singkat dan menyimpan riwayat lengkap dalam arsip tahunan yang dikelompokkan per bulan, tanpa kehilangan keterlacakan commit.
-
-#### Checklist
-| No | Pekerjaan | File terkait | Status | Bukti atau tes |
-|----|-----------|--------------|--------|----------------|
-| 1 | Pindahkan seluruh riwayat 2026 ke docs/changelog/2026.md dan kelompokkan berdasarkan bulan | CHANGELOG.md, docs/changelog/2026.md | SELESAI | Arsip 2026 dibuat; seluruh entri historis dari indeks lama dipertahankan. |
-| 2 | Jadikan CHANGELOG.md indeks arsip tahunan | CHANGELOG.md | SELESAI | Indeks menunjuk ke arsip 2026 dan menjelaskan aturan ringkas. |
-| 3 | Tetapkan prosedur arsip tahunan dan pengelompokan bulanan | AGENTS.md | SELESAI | Aturan tahun berjalan, tanggal UTC, hash, dan kondisi pemecahan arsip dicatat. |
-| 4 | Validasi tautan dan kelengkapan arsip; catat commit migrasi | CHANGELOG.md, docs/changelog/2026.md, AGENTS.md | SELESAI | File indeks dan arsip berhasil dibaca dari branch; seluruh entri lama dipertahankan; commit migrasi dicatat di arsip. |
-
-#### Jangan diubah
-- Jangan mengubah kode aplikasi, format data, protokol multiplayer, service worker, atau konfigurasi deploy.
-- Jangan mengubah branch main atau riwayat commit.
-- Jangan menghapus entri changelog historis.
-
-#### Selesai kalau
-- CHANGELOG.md hanya menjadi indeks yang mengarah ke arsip tahunan.
-- Seluruh entri historis tetap ada di arsip 2026 dengan pengelompokan bulanan.
-- AGENTS.md menjelaskan cara membuat arsip tahun baru tanpa membuat file bulanan rutin.
-- Semua tautan internal yang relevan valid dan hash commit migrasi tercatat tanpa referensi hash yang mengada-ada.
