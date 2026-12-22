@@ -24,7 +24,7 @@ Melengkapi hasil perapian struktur proyek dengan konvensi aset statis, tes otoma
 | 6 | Jalankan pemeriksaan browser desktop dan HP sejauh akses memungkinkan; catat hasil serta batasan | index.html, sw.js, seluruh fitur terkait | BELUM DITES | Belum dijalankan di browser nyata; butuh uji UI, HP, refresh, dan multiplayer dua perangkat. |
 
 ### Catatan tata kelola dokumentasi
-- **Status:** disetujui, sedang dikerjakan
+- **Status:** SELESAI
 - **Branch:** chore/rapikan-struktur-proyek
 - **Tanggal mulai:** 2026-12-23
 
@@ -34,9 +34,9 @@ Membuat riwayat pekerjaan yang bisa ditelusuri melalui CHANGELOG.md dan menjaga 
 #### Checklist
 | No | Pekerjaan | File terkait | Status | Bukti atau tes |
 |----|-----------|--------------|--------|----------------|
-| 1 | Buat CHANGELOG.md dengan tanggal, branch, hash commit/HEAD, pesan commit, dan rincian perubahan | CHANGELOG.md | DALAM PROSES | Entri awal merujuk commit pekerjaan yang sudah ada. |
-| 2 | Tetapkan aturan pembaruan changelog setiap pekerjaan selesai | AGENTS.md | MENUNGGU | Aturan akan membedakan commit implementasi dan commit pencatatan changelog. |
-| 3 | Tegaskan bahwa dokumentasi arsitektur diperbarui hanya saat perubahan arsitektural relevan dan tidak boleh menahan fitur | docs/arsitektur.md | MENUNGGU | Dokumentasi pendukung, bukan gerbang pengerjaan. |
+| 1 | Buat CHANGELOG.md dengan tanggal, branch, hash commit/HEAD, pesan commit, dan rincian perubahan | CHANGELOG.md | SELESAI | Entri awal mencatat commit pekerjaan yang dapat diverifikasi; tanggal memakai tanggal commit GitHub (UTC). |
+| 2 | Tetapkan aturan pembaruan changelog setiap pekerjaan selesai | AGENTS.md | SELESAI | Aturan tanggal, hash, kategori, dan pencatatan setelah commit ditambahkan. |
+| 3 | Tegaskan bahwa dokumentasi arsitektur diperbarui hanya saat perubahan arsitektural relevan dan tidak boleh menahan fitur | docs/arsitektur.md | SELESAI | Kebijakan pemeliharaan ditambahkan; dokumentasi tidak menjadi prasyarat fitur. |
 
 #### Jangan diubah
 - Jangan mengubah kode aplikasi, format data, protokol multiplayer, service worker, atau konfigurasi deploy.
