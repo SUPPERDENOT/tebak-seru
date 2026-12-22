@@ -1,3 +1,3 @@
 const C='ts-2',F=['./','index.html','manifest.json','assets/css/style.css','js/core/app.js','js/core/soal.js','js/core/skor.js','js/core/koneksi.js','js/core/suara.js','js/core/baca.js','js/core/nama.js','js/features/editor-soal.js','js/features/pustaka.js','js/features/avatar.js','js/features/pr.js','js/features/profil.js','js/features/laporan.js','js/features/lobi.js','js/features/impor.js','js/features/mini.js','js/features/memori.js','js/features/hitung.js','js/features/dino.js','js/features/tema.js','js/features/maskot.js','js/features/reaksi.js','data/soal-contoh.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F))));
-self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(()=>caches.match(e.request))));
+self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(async()=> (await caches.match(e.request))||Response.error())));
