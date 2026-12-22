@@ -66,3 +66,12 @@ node --test tests/*.test.js
 ```
 
 Tes ini memeriksa referensi lokal di HTML, URL CDN PeerJS, dan keberadaan file precache. Tes ini bukan pengganti pengujian UI, perangkat HP, atau multiplayer dua perangkat.
+
+
+## Kebijakan pemeliharaan dokumentasi
+
+Dokumen ini adalah referensi untuk memahami struktur dan alur aplikasi, bukan gerbang atau prasyarat pengerjaan fitur.
+
+Perbarui bagian yang terdampak ketika perubahan mengubah struktur direktori, tanggung jawab modul, urutan/alur utama, komunikasi antarmodul, model atau penyimpanan data, integrasi, maupun mekanisme PWA. Perubahan bug lokal, teks, styling, atau UI yang tidak mengubah arsitektur tidak wajib mengubah dokumen ini.
+
+Implementasi dan pengujian fitur boleh berjalan lebih dahulu. Jika dokumentasi arsitektur belum sempat diperbarui, catat sebagai tindak lanjut dan selesaikan tanpa menahan pekerjaan fitur.
