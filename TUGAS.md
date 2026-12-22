@@ -23,14 +23,44 @@ Melengkapi hasil perapian struktur proyek dengan konvensi aset statis, tes otoma
 | 5 | Audit dan sesuaikan daftar cache serta versi cache PWA | sw.js | SELESAI | Daftar precache memakai path baru, mencakup manifest, dan versi cache dinaikkan ke ts-2. |
 | 6 | Jalankan pemeriksaan browser desktop dan HP sejauh akses memungkinkan; catat hasil serta batasan | index.html, sw.js, seluruh fitur terkait | BELUM DITES | Belum dijalankan di browser nyata; butuh uji UI, HP, refresh, dan multiplayer dua perangkat. |
 
+### Catatan tata kelola dokumentasi
+- **Status:** disetujui, sedang dikerjakan
+- **Branch:** chore/rapikan-struktur-proyek
+- **Tanggal mulai:** 2026-12-23
+
+#### Tujuan
+Membuat riwayat pekerjaan yang bisa ditelusuri melalui CHANGELOG.md dan menjaga docs/arsitektur.md tetap berguna tanpa menjadi penghambat implementasi fitur.
+
+#### Checklist
+| No | Pekerjaan | File terkait | Status | Bukti atau tes |
+|----|-----------|--------------|--------|----------------|
+| 1 | Buat CHANGELOG.md dengan tanggal, branch, hash commit/HEAD, pesan commit, dan rincian perubahan | CHANGELOG.md | DALAM PROSES | Entri awal merujuk commit pekerjaan yang sudah ada. |
+| 2 | Tetapkan aturan pembaruan changelog setiap pekerjaan selesai | AGENTS.md | MENUNGGU | Aturan akan membedakan commit implementasi dan commit pencatatan changelog. |
+| 3 | Tegaskan bahwa dokumentasi arsitektur diperbarui hanya saat perubahan arsitektural relevan dan tidak boleh menahan fitur | docs/arsitektur.md | MENUNGGU | Dokumentasi pendukung, bukan gerbang pengerjaan. |
+
 #### Jangan diubah
+- Jangan mengubah kode aplikasi, format data, protokol multiplayer, service worker, atau konfigurasi deploy.
+- Jangan mengubah branch main atau riwayat commit.
+
+#### Selesai kalau
+- CHANGELOG.md punya format konsisten dan entri awal yang bisa diverifikasi.
+- AGENTS.md memuat prosedur pencatatan perubahan dan aturan hash commit yang akurat.
+- docs/arsitektur.md menjelaskan batas kewajiban pembaruan dokumentasi.
+
+#### Perubahan rencana
+- [2026-12-23] Pekerjaan changelog dan tata kelola dokumentasi ditambahkan setelah disetujui pemilik repo.
+
+#### Langkah berikutnya
+- Selesaikan CHANGELOG.md, AGENTS.md, dan docs/arsitektur.md tanpa mengubah implementasi aplikasi.
+
+#### Jangan diubah (tugas struktur sebelumnya)
 - Jangan mengubah format data soal, localStorage, atau protokol pesan multiplayer.
 - Jangan menambah dependensi, framework, atau layanan eksternal.
 - Jangan mengubah konfigurasi GitHub Actions/deploy.
 - Jangan mengubah AGENTS.md atau branch main.
 - Jangan melakukan refactor fitur yang tidak terkait.
 
-#### Selesai kalau
+#### Selesai kalau (tugas struktur sebelumnya)
 - Lokasi aset statis jelas dan seluruh referensinya valid.
 - Kesalahan URL PeerJS diperbaiki.
 - Tes otomatis dapat dijalankan tanpa dependensi tambahan.
@@ -41,7 +71,7 @@ Melengkapi hasil perapian struktur proyek dengan konvensi aset statis, tes otoma
 #### Pertanyaan yang belum jelas
 - Belum ada.
 
-#### Perubahan rencana
+#### Perubahan rencana (tugas struktur sebelumnya)
 - [2026-12-23] Audit awal menemukan src PeerJS di index.html salah karena prefiks js/features/ ikut menempel pada URL CDN. URL diperbaiki.
 - [2026-12-23] Audit aset tidak menemukan gambar/ikon statis terpisah yang perlu dipindah; karena itu tidak dibuat folder kosong assets/images atau assets/icons.
 
@@ -49,5 +79,5 @@ Melengkapi hasil perapian struktur proyek dengan konvensi aset statis, tes otoma
 - Pemeriksaan browser desktop/HP dan multiplayer dua perangkat masih tertunda.
 - Audit menemukan kredensial TURN tertanam di kode klien pada js/core/koneksi.js. Ini perlu penanganan keamanan terpisah: rotasi kredensial dan pemindahan penerbitan kredensial sementara ke sisi server. Tidak diubah dalam tugas ini karena berada di luar ruang lingkup yang disetujui.
 
-#### Langkah berikutnya
+#### Langkah berikutnya (tugas struktur sebelumnya)
 - Jalankan pengujian browser desktop dan HP, termasuk refresh dan multiplayer dua perangkat; catat hasilnya.
