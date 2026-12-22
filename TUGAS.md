@@ -121,7 +121,7 @@ Memastikan handler fetch Service Worker selalu menyelesaikan fallback dengan obj
 |----|-----------|--------------|--------|----------------|
 | 1 | Ubah fallback agar memakai respons cache jika tersedia dan Response.error() jika tidak | sw.js | SELESAI | Commit `d1a3ab37928d0f4ad7b264f907d3304878e613fd` |
 | 2 | Tambahkan tes regresi untuk cache hit dan cache miss tanpa dependensi baru | tests/sw.test.js | SELESAI | 3 tes fokus lulus; suite `tests/*.test.js` BELUM DITES |
-| 3 | Catat perubahan dan hasil tes di changelog | docs/changelog/2026.md | MENUNGGU | Gunakan hash commit implementasi yang terverifikasi |
+| 3 | Catat perubahan dan hasil tes di changelog | docs/changelog/2026.md | SELESAI | Entri 2026-12-22 mencatat hash implementasi dan tes yang terverifikasi |
 
 #### Jangan diubah
 - Jangan mengubah strategi precache, daftar file precache, atau konfigurasi deploy.
