@@ -81,3 +81,30 @@ Membuat riwayat pekerjaan yang bisa ditelusuri melalui CHANGELOG.md dan menjaga 
 
 #### Langkah berikutnya (tugas struktur sebelumnya)
 - Jalankan pengujian browser desktop dan HP, termasuk refresh dan multiplayer dua perangkat; catat hasilnya.
+
+### Pengarsipan changelog tahunan
+- **Status:** dalam pengerjaan
+- **Branch:** chore/rapikan-struktur-proyek
+- **Tanggal mulai:** 2026-12-23
+
+#### Tujuan
+Menjadikan CHANGELOG.md indeks singkat dan menyimpan riwayat lengkap dalam arsip tahunan yang dikelompokkan per bulan, tanpa kehilangan keterlacakan commit.
+
+#### Checklist
+| No | Pekerjaan | File terkait | Status | Bukti atau tes |
+|----|-----------|--------------|--------|----------------|
+| 1 | Pindahkan seluruh riwayat 2026 ke docs/changelog/2026.md dan kelompokkan berdasarkan bulan | CHANGELOG.md, docs/changelog/2026.md | SELESAI | Arsip 2026 dibuat; seluruh entri historis dari indeks lama dipertahankan. |
+| 2 | Jadikan CHANGELOG.md indeks arsip tahunan | CHANGELOG.md | SELESAI | Indeks menunjuk ke arsip 2026 dan menjelaskan aturan ringkas. |
+| 3 | Tetapkan prosedur arsip tahunan dan pengelompokan bulanan | AGENTS.md | SELESAI | Aturan tahun berjalan, tanggal UTC, hash, dan kondisi pemecahan arsip dicatat. |
+| 4 | Validasi tautan dan kelengkapan arsip; catat commit migrasi | CHANGELOG.md, docs/changelog/2026.md, AGENTS.md | BELUM DITES | Menunggu pemeriksaan akhir dan hash commit hasil perubahan. |
+
+#### Jangan diubah
+- Jangan mengubah kode aplikasi, format data, protokol multiplayer, service worker, atau konfigurasi deploy.
+- Jangan mengubah branch main atau riwayat commit.
+- Jangan menghapus entri changelog historis.
+
+#### Selesai kalau
+- CHANGELOG.md hanya menjadi indeks yang mengarah ke arsip tahunan.
+- Seluruh entri historis tetap ada di arsip 2026 dengan pengelompokan bulanan.
+- AGENTS.md menjelaskan cara membuat arsip tahun baru tanpa membuat file bulanan rutin.
+- Semua tautan internal yang relevan valid dan hash commit migrasi tercatat tanpa referensi hash yang mengada-ada.
