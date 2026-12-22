@@ -57,7 +57,7 @@ Membuat riwayat pekerjaan yang bisa ditelusuri melalui CHANGELOG.md dan menjaga 
 - Jangan mengubah format data soal, localStorage, atau protokol pesan multiplayer.
 - Jangan menambah dependensi, framework, atau layanan eksternal.
 - Jangan mengubah konfigurasi GitHub Actions/deploy.
-- Jangan mengubah AGENTS.md atau branch main.
+- Jangan mengubah branch main.
 - Jangan melakukan refactor fitur yang tidak terkait.
 
 #### Selesai kalau (tugas struktur sebelumnya)
