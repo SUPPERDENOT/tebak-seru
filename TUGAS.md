@@ -6,7 +6,7 @@
 ## Tugas aktif
 
 ### Perbaiki panel Host yang tidak terbuka
-- **Status:** implementasi disetujui; pengujian browser menunggu
+- **Status:** perbaikan kode selesai; pengujian browser menunggu
 - **Branch:** chore/rapikan-struktur-proyek
 - **Tanggal mulai:** 2026-12-23
 
@@ -17,7 +17,7 @@ Memastikan tombol "Kuis Saya" dapat membuka panel Host saat data kuis contoh per
 | No | Pekerjaan | File terkait | Status | Bukti atau tes |
 |----|-----------|--------------|--------|----------------|
 | 1 | Telusuri alur tombol Kuis Saya sampai pemuatan data kuis | index.html, js/features/pustaka.js, js/core/soal.js | SELESAI | Pustaka.buka() menunggu Soal.semua(); kegagalan fetch mencegah show('s-pustaka'). |
-| 2 | Perbaiki path data contoh agar sesuai lokasi file aktual | js/core/soal.js | MENUNGGU IMPLEMENTASI | File berada di data/soal-contoh.json, sedangkan fetch sebelumnya mengarah ke root. |
+| 2 | Perbaiki path data contoh agar sesuai lokasi file aktual | js/core/soal.js | SELESAI | Fetch fallback kini memakai data/soal-contoh.json sesuai lokasi file. |
 | 3 | Jalankan tes otomatis dan verifikasi panel Host di browser | tests/*.test.js, browser desktop/HP | BELUM DITES | Perlu tes lokal pemilik repo; multiplayer ikut diperiksa sebagai regresi. |
 
 #### Jangan diubah
@@ -55,7 +55,7 @@ Melengkapi hasil perapian struktur proyek dengan konvensi aset statis, tes otoma
 - **Tanggal mulai:** 2026-12-23
 
 #### Tujuan
-Membuat riwayat pekerjaan yang bisa ditelusuri melalui CHANGELOG.md dan menjaga docs/arsitektur.md tetap berguna tanpa menjadi penghambat implementasi fitur.
+Membuat riwayat pekerjaan yang bisa ditelusuri melalui CHANGELOG.md dan menjaga docs/arsitektur.md tetap berguna tanpa menjadi penghambat implementasi.
 
 #### Checklist
 | No | Pekerjaan | File terkait | Status | Bukti atau tes |
