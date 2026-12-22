@@ -107,3 +107,31 @@ Membuat riwayat pekerjaan yang bisa ditelusuri melalui CHANGELOG.md dan menjaga 
 
 #### Langkah berikutnya (tugas struktur sebelumnya)
 - Jalankan pengujian browser desktop dan HP, termasuk refresh dan multiplayer dua perangkat; catat hasilnya.
+
+### Perbaiki fallback Service Worker saat jaringan dan cache gagal
+- **Status:** implementasi dan tes regresi dalam pengerjaan
+- **Branch:** chore/rapikan-struktur-proyek
+- **Tanggal mulai:** 2026-12-23
+
+#### Tujuan
+Memastikan handler fetch Service Worker selalu menyelesaikan fallback dengan objek Response yang valid ketika jaringan gagal, termasuk saat file tidak tersedia di cache.
+
+#### Checklist
+| No | Pekerjaan | File terkait | Status | Bukti atau tes |
+|----|-----------|--------------|--------|----------------|
+| 1 | Ubah fallback agar memakai respons cache jika tersedia dan Response.error() jika tidak | sw.js | MENUNGGU | Periksa alur fetch dan cache |
+| 2 | Tambahkan tes regresi untuk cache hit dan cache miss tanpa dependensi baru | tests/sw.test.js | MENUNGGU | Jalankan bersama tests/*.test.js |
+| 3 | Catat perubahan dan hasil tes di changelog | docs/changelog/2026.md | MENUNGGU | Gunakan hash commit implementasi yang terverifikasi |
+
+#### Jangan diubah
+- Jangan mengubah strategi precache, daftar file precache, atau konfigurasi deploy.
+- Jangan mengubah format data, localStorage, atau protokol multiplayer.
+- Jangan mengubah branch main atau riwayat commit.
+- Jangan menambahkan dependensi.
+
+#### Selesai kalau
+- Cache hit mengembalikan respons cache.
+- Cache miss setelah kegagalan jaringan mengembalikan Response.error(), bukan undefined.
+- Tes regresi lulus; jika tidak dapat dijalankan, tandai BELUM DITES.
+- Changelog mencatat branch, tanggal, hash commit implementasi, pesan commit, dan hasil tes sebenarnya.
+
